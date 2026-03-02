@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>TRIAL 02</title>
+<link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+
+<header>
+  <h1>TRIAL 02</h1>
+  <p>Click Rush｜連打力</p>
+</header>
+
+<main>
+
+<div class="top-bar">
+  <button id="helpBtn">?</button>
+</div>
+
+<div id="ruleBox" class="rule-box hidden"></div>
+
+<p>Time: <span id="time">5</span></p>
+<p>Count: <span id="cnt">0</span></p>
+
+<button id="btn">CLICK!</button>
+
+<p id="res"></p>
+<a href="../index.html">← BACK</a>
+
+</main>
+
+<script src="../js/core.js"></script>
+<script>
+
+const GAME_ID="game02";
+const btn=document.getElementById("btn");
+const cnt=document.getElementById("cnt");
+const timeEl=document.getElementById("time");
+const res=document.getElementById("res");
+
+let c=0,t=5,finished=false;
+
+btn.onclick=()=>{
+  if(finished) return;
+  cnt.textContent=++c;
+};
+
+const timer=setInterval(()=>{
+  if(finished) return;
+  t--;
+  timeEl.textContent=t;
+  if(t<=0){
+    clearInterval(timer);
+    btn.disabled=true;
+    finished=true;
+    res.textContent="TIME UP";
+    res.className="success";
+    addResult(GAME_ID,c,true);
+  }
+},1000);
+
+/* ===== ? RULE ===== */
+document.addEventListener("DOMContentLoaded",()=>{
+  const ruleBox=document.getElementById("ruleBox");
+  const helpBtn=document.getElementById("helpBtn");
+
+  const RULE_TEXT={
+    ja:"💥 5秒間でできるだけ多くクリックせよ。",
+    en:"💥 Click as many times as possible in 5 seconds."
+  };
+
+  function updateRule(){
+    const lang=localStorage.getItem("lang")||"ja";
+    ruleBox.textContent=RULE_TEXT[lang];
+  }
+
+  helpBtn.onclick=()=>{
+    ruleBox.classList.toggle("hidden");
+    updateRule();
+  };
+
+  document.addEventListener("langChanged",updateRule);
+});
+
+</script>
+</body>
+</html>

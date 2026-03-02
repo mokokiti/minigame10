@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>TRIAL 09</title>
+<link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+
+<header>
+  <h1>TRIAL 09</h1>
+  <p>Order Sequence｜順序判断</p>
+</header>
+
+<main>
+
+<div class="top-bar">
+  <button id="helpBtn">?</button>
+</div>
+
+<div id="ruleBox" class="rule-box hidden"></div>
+
+<button onclick="p(1)">1</button>
+<button onclick="p(2)">2</button>
+<button onclick="p(3)">3</button>
+
+<p id="res"></p>
+<a href="../index.html">← BACK</a>
+
+</main>
+
+<script src="../js/core.js"></script>
+<script>
+
+const GAME_ID="game09";
+const res=document.getElementById("res");
+
+let n=1;
+let finished=false;
+
+function p(i){
+  if(finished) return;
+
+  if(i===n){
+    n++;
+    if(n>3){
+      finished=true;
+      res.textContent="SUCCESS";
+      res.className="success";
+      addResult(GAME_ID,120,true);
+    }
+  }else{
+    finished=true;
+    res.textContent="FAIL";
+    res.className="fail";
+    addResult(GAME_ID,0,false);
+  }
+}
+
+/* ===== ? RULE ===== */
+document.addEventListener("DOMContentLoaded",()=>{
+  const ruleBox=document.getElementById("ruleBox");
+  const helpBtn=document.getElementById("helpBtn");
+
+  const RULE_TEXT={
+    ja:"🔢 1 → 2 → 3 の順番で押せ。",
+    en:"🔢 Press in order: 1 → 2 → 3."
+  };
+
+  function updateRule(){
+    const lang=localStorage.getItem("lang")||"ja";
+    ruleBox.textContent=RULE_TEXT[lang];
+  }
+
+  helpBtn.onclick=()=>{
+    ruleBox.classList.toggle("hidden");
+    updateRule();
+  };
+
+  document.addEventListener("langChanged",updateRule);
+});
+
+</script>
+</body>
+</html>

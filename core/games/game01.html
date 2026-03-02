@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>TRIAL 01</title>
+<link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+
+<header><h1>TRIAL 01</h1><p>Reaction</p></header>
+
+<main>
+<div class="top-bar">
+  <button id="helpBtn">?</button>
+</div>
+
+<div id="ruleBox" class="rule-box hidden"></div>
+<h2 id="status"></h2>
+<button id="btn">CLICK</button>
+<p id="result"></p>
+<button id="retry" style="display:none">RETRY</button>
+<a href="../index.html">← BACK</a>
+</main>
+
+<script src="../js/core.js"></script>
+<script>
+const GAME_ID="game01";
+const status=document.getElementById("status");
+const btn=document.getElementById("btn");
+const result=document.getElementById("result");
+const retry=document.getElementById("retry");
+
+let startTime=0;
+let ready=false;
+let finished=false;
+
+init();
+
+function init(){
+  finished=false;
+  retry.style.display="none";
+  result.textContent="";
+  status.textContent="WAIT...";
+  btn.disabled=true;
+
+  setTimeout(()=>{
+    status.textContent="CLICK!";
+    btn.disabled=false;
+    ready=true;
+    startTime=performance.now();
+  },1000+Math.random()*2000);
+}
+
+btn.onclick=()=>{
+  if(!ready || finished) return;
+
+  const time=Math.floor(performance.now()-startTime);
+  result.textContent=time+" ms";
+
+  addResult(GAME_ID,Math.max(300-time,0),true);
+
+  finished=true;
+  ready=false;
+  btn.disabled=true;
+  retry.style.display="inline-block";
+};
+
+retry.onclick=init;
+</script>
+</body>
+</html>

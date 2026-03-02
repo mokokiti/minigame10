@@ -1,0 +1,313 @@
+/* =========================
+   CORE : common.css
+   ========================= */
+
+/* -------- 基本カラー -------- */
+:root{
+  --bg:#0e0f13;
+  --panel:#1a1c22;
+  --accent:#4cffc0;
+  --accent2:#4aa3ff;
+  --danger:#ff4c4c;
+  --text:#e8e8ea;
+  --sub:#9aa0a6;
+}
+
+/* -------- リセット -------- */
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  text-align:center;
+}
+
+/* -------- ヘッダー -------- */
+header{
+  padding:20px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  color:#000;
+}
+
+header h1{
+  margin:0;
+  letter-spacing:4px;
+}
+
+header p{
+  margin:6px 0 0;
+  font-size:14px;
+}
+
+/* -------- メイン -------- */
+main{
+  padding:20px;
+}
+
+/* -------- カード -------- */
+.card{
+  background:var(--panel);
+  padding:20px;
+  margin:20px auto;
+  max-width:320px;
+  border-radius:14px;
+  box-shadow:0 0 24px rgba(0,0,0,.45);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+}
+
+.card p{
+  color:var(--sub);
+}
+
+/* -------- ロック状態 -------- */
+.card.locked{
+  opacity:.35;
+  pointer-events:none;
+  position:relative;
+}
+
+.card.locked::after{
+  content:"LOCKED";
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+  letter-spacing:4px;
+  color:#fff;
+  background:rgba(0,0,0,.6);
+  border-radius:14px;
+}
+
+/* -------- ボタン -------- */
+button{
+  padding:10px 22px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  background:var(--accent);
+  color:#000;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  opacity:.85;
+}
+
+button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+/* -------- リンク -------- */
+a{
+  color:var(--accent2);
+  text-decoration:none;
+}
+
+/* -------- オープニング -------- */
+.opening{
+  position:fixed;
+  inset:0;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+  animation:fadeIn 1s ease;
+}
+
+.opening h1{
+  font-size:48px;
+  letter-spacing:6px;
+  margin-bottom:10px;
+}
+
+.opening p{
+  color:var(--sub);
+}
+
+/* -------- ゲーム画面 -------- */
+#status{
+  font-size:24px;
+  margin:20px 0;
+}
+
+#result{
+  margin-top:10px;
+  font-weight:bold;
+}
+
+/* -------- ランキング -------- */
+ul{
+  list-style:none;
+  padding:0;
+}
+
+li{
+  padding:6px;
+  border-bottom:1px solid #333;
+  font-size:14px;
+}
+
+/* -------- アニメーション -------- */
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+/* スマホ誤タップ防止 */
+button{
+  touch-action: manipulation;
+}
+button{
+  min-width:100px;
+}
+
+button:active{
+  transform:scale(.95);
+}
+/* =========================
+   GOD UI ENHANCEMENT
+   ========================= */
+
+/* 全体に奥行き */
+body{
+  background:
+    radial-gradient(circle at top, #1a1c22, #0e0f13 60%);
+}
+
+/* カードをガチでゲームっぽく */
+.card{
+  position:relative;
+  overflow:hidden;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.06),
+    transparent
+  );
+  transform:translateX(-100%);
+  transition:.6s;
+}
+
+.card:hover::before{
+  transform:translateX(100%);
+}
+
+/* ボタン神化 */
+button{
+  font-size:16px;
+  letter-spacing:1px;
+  box-shadow:0 4px 0 rgba(0,0,0,.4);
+}
+
+button:active{
+  transform:translateY(3px);
+  box-shadow:0 1px 0 rgba(0,0,0,.6);
+}
+
+/* 成功・失敗演出 */
+.success{
+  color:var(--accent);
+  animation:pop .4s ease;
+}
+
+.fail{
+  color:var(--danger);
+  animation:shake .4s ease;
+}
+
+@keyframes pop{
+  0%{transform:scale(.8);opacity:0;}
+  100%{transform:scale(1);opacity:1;}
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-6px);}
+  50%{transform:translateX(6px);}
+  75%{transform:translateX(-4px);}
+  100%{transform:translateX(0);}
+}
+/* ===== RESULT EFFECT ===== */
+.success{
+  color:var(--accent);
+  animation:pop .4s ease;
+}
+
+.fail{
+  color:var(--danger);
+  animation:shake .4s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.8);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-6px);}
+  50%{transform:translateX(6px);}
+  75%{transform:translateX(-4px);}
+  100%{transform:translateX(0);}
+}
+
+/* ===== UNLOCK EFFECT ===== */
+.card.unlocked{
+  animation:unlock .6s ease;
+}
+
+@keyframes unlock{
+  from{opacity:0;transform:scale(.9);}
+  to{opacity:1;transform:scale(1);}
+}
+/* ===== TOP BAR ===== */
+.top-bar{
+  display:flex;
+  justify-content:flex-end;
+  margin-bottom:8px;
+}
+
+#helpBtn{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  border:none;
+  background:#222;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* ===== RULE BOX ===== */
+.rule-box{
+  background:#111;
+  border:1px solid #333;
+  padding:10px;
+  margin-bottom:12px;
+  font-size:0.9em;
+  line-height:1.5;
+}
+
+.hidden{
+  display:none;
+}
